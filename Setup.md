@@ -41,4 +41,4 @@ $ make -j
 
 (Press `Ctrl + C` to cancel.)
 
-If you get `OK`, you're all set! Otherwise, please feel free to reach out to us in [our Discord channel](https://discord.gg/urUm3VG).
+If you get `papermario.z64: OK`, you're all set! Otherwise, please feel free to reach out to us in [our Discord channel](https://discord.gg/urUm3VG).
