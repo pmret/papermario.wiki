@@ -5,6 +5,8 @@
 3. Run the following command: `sudo apt update && sudo apt upgrade`
 4. Follow [the instructions for Linux](#linux) below
 
+If you have Visual Studio Code, you can type `code .` to open the repo. `Ctrl + J` opens up a terminal within VS Code.
+
 ### Linux
 
 #### Clone the repository
