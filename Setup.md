@@ -43,3 +43,5 @@ $ make -j
 (Press `Ctrl + C` to cancel.)
 
 If you get `papermario.z64: OK`, you're all set! Otherwise, please feel free to reach out to us in [our Discord channel](https://discord.gg/urUm3VG).
+
+The output ROM is  `papermario.z64` - you can open this in an emulator such as Project64.
