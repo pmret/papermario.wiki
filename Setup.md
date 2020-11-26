@@ -23,7 +23,7 @@ Our install script does not support all distros. Please consider contributing to
 
 #### Base ROM
 
-You'll need a Paper Mario (USA) ROM to work on this project. Copy it into the root directory of the repository with the name `baserom.z64` (if you're on Windows, you can enter the WSL filesystem by opening `\\wsl$` in File Explorer).
+You'll need a Paper Mario (USA) ROM to work on this project. Copy it into the root directory of the repository with the name `baserom.z64` (if you're on Windows, you can enter the WSL filesystem by opening `\\wsl$` in File Explorer; go to `Ubuntu/home/<your username>/papermario`).
 
 #### Install tools and extract ROM
 
