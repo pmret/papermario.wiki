@@ -1,7 +1,7 @@
 ### Windows 10
 
 1. Install or upgrade to WSL 2 Ubuntu following [these instructions](https://aka.ms/wsl2-install)
-2. Open up a WSL terminal [in Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701#activetab=pivot:overviewtab) or by typing `wsl` in Command Prompt
+2. Open up a Linux terminal [in Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701#activetab=pivot:overviewtab) or by typing `wsl` in Command Prompt
 3. Run the following command: `sudo apt update && sudo apt upgrade`
 4. Follow [the instructions for Linux](#linux) below
 
