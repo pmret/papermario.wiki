@@ -174,7 +174,7 @@ sleep 10
 ```
 
 ```c
-// Wait for 2 seconds continuing
+// Wait for 2 seconds before continuing
 sleep 2 secs
 ```
 
