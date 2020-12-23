@@ -199,6 +199,8 @@ i = 10
 SI_VAR(0) = 10
 ```
 
+⚠️ `auto` is not yet implemented
+
 You can also assign at the same place as the declaration (`auto i = 10`) or declare multiple variables on the same line (`auto i, j`).
 
 Variables can be mutated using the following statements:
