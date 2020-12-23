@@ -128,19 +128,17 @@ loop 4 {
     // This will run 4 times
 }
 
-int i
-i = 5
-loop i {
-    // This will run 5 times, decrementing i each time
+$i = 5
+loop $i {
+    // This will run 5 times, decrementing $i each time
 }
-// i is no longer 5
+// $i is no longer 5
 
 // You can also create conditional (do..while) loops
-int j
-j = 0
+$j = 0
 loop {
-    j += 1
-} until i == 10
+    $j += 1
+} until $j == 10
 ```
 
 Loops can be broken out of with `break`.
@@ -184,16 +182,17 @@ sleep 2 secs
 
 You can use [the `SI` macros](https://github.com/ethteck/papermario/blob/abbeb58dd221d2849360fa138de24fd395d2a926/include/si.h#L102-L111) to use and mutate specific variables.
 
-You can use the `int` statement to declare a variable and have it be allocated an `SI_VAR(_)` index automatically. This following two scripts are equivalent:
+Named variables begin with `$` and are allocated to `SI_VAR` indexes automatically.
 
 ```c
-int i
-i = 10
+$i = 10
 ```
 
 ```c
 SI_VAR(0) = 10
 ```
+
+Scripts should avoid combining use of `SI_VAR(_)` and `$`-variables.
 
 Variables can be mutated using the following statements:
 
@@ -224,13 +223,9 @@ You cannot use complex expressions involving variables or function calls. Howeve
 You can call a script API function with standard function-calling syntax:
 
 ```c
-int x; int y; int z
-
-GetPlayerPos(x, y, z)
-
-y += 10
-
-SetPlayerPos(x, y, z)
+GetPlayerPos($x, $y, $z)
+$y += 10
+SetPlayerPos($x, $y, $z)
 ```
 
 Some script API functions are 'blocking.' This means that they do not immediately return control to your script. A script containing no blocking statements will execute fully in a single frame (this is why infinite loops that lack a blocking statement will freeze the game).
@@ -302,11 +297,9 @@ return
 When using `spawn` with another script, you can access its script instance ID. This allows you to control the other script whilst it runs.
 
 ```c
-int other_id
-
-other_id = spawn other_script
+$other_id = spawn other_script
 sleep 10
-kill other_id
+kill $other_id
 ```
 
 `suspend` and `resume` pause and resume the script instance. `kill` forces the script instance to terminate.
