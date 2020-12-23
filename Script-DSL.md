@@ -1,0 +1,353 @@
+Paper Mario uses a custom scripting language to implement most of its high-level game logic. These scripts are compiled into bytecode that is read by an interpreter at runtime.
+
+# The `SCRIPT` macro
+
+Our `SCRIPT` procedural macro takes in a readable DSL and emits script bytecode.
+
+```c
+#include "common.h"
+#include "script_api/common.h"
+
+Script my_script = SCRIPT({
+    // ...
+});
+```
+
+## Blocks
+
+A block is a single statement or a series of statements wrapped in curly brackets (`{ ... }`) separated by newlines. You can use a semicolon to put multiple statements on the same line, but you cannot end a line with a semicolon (unlike C).
+
+```c
+// The following scripts are equivalent
+
+Script a = SCRIPT({
+    Foo()
+    Bar()
+});
+
+Script b = SCRIPT({
+    Foo(); Bar()
+});
+
+// But this is not valid
+Script c = SCRIPT({
+    Foo(); // error: semicolon not allowed at end of line
+    Bar();
+})
+```
+
+Because a single expression on its own is a valid block, you can do the following:
+
+```c
+if 0 == 1 Print("oh no!") else Print("the world is sane")
+```
+
+## Control flow
+
+### `if` and `else`
+
+`if` statements are similar to C other than not requiring parentheses around the expression.
+
+```c
+if SI_VAR(0) == 0 {
+    // ...
+}
+```
+
+You can also use `else`.
+
+```c
+if SI_VAR(0) > 30 {
+    // ...
+} else {
+    // ...
+}
+```
+
+`else if` can be used as a natural consequence of `if { ... }` being a valid block.
+
+```c
+if SI_VAR(0) > 30 {
+   // ...
+} else if SI_VAR(0) > 20 {
+   // ...
+} else {
+   // ...
+}
+```
+
+The `if` condition must be in one of the following forms:
+
+* `_ == _` (equal to)
+* `_ != _` (not equal to)
+* `_ > _` (greater than)
+* `_ < _` (less than)
+* `_ >= _` (greater than or equal to)
+* `_ <= _` (less than or equal to)
+* `_ ? _` (is flag set)
+
+You cannot put complex expressions (such as those involving boolean `and`) in an `if` condition.
+
+### `match`
+
+A `match` can be considered a cousin of C's `switch`. It allows you to perform a bunch of checks on a value and execute the first block which has a true condition.
+
+```c
+match SI_VAR(0) {
+    == 0 {
+        // Executed if SI_VAR(0) == 0
+    }
+
+    != 0 {
+        // Executed if SI_VAR(0) != 0
+    }
+
+    > 0 {
+        // Never executed, because the `!= 0` condition will be tested first
+    }
+}
+```
+
+The following `match` conditions can be used:
+
+* `_, _, _, ...` (equal to any of these)
+* `== _` (equal to)
+* `!= _` (not equal to)
+* `> _` (greater than)
+* `< _` (less than)
+* `>= _` (greater than or equal to)
+* `<= _` (less than or equal to)
+* `? _` (is flag set)
+* `else` (catch-all/default; always executes)
+
+A switch can be broken out of with `break`.
+
+### `loop`
+
+```c
+loop {
+    // This is an infinite loop
+    // (be careful of creating infinite loops, they will freeze the game unless you use a blocking statement or `break` within)
+}
+
+loop 4 {
+    // This will run 4 times
+}
+
+auto i = 5
+loop i {
+    // This will run 5 times, decrementing i each time
+}
+// i is no longer 5
+
+// You can also create conditional (do..while) loops
+auto j = 0
+loop {
+    j += 1
+} until i == 10
+```
+
+Loops can be broken out of with `break`.
+
+### `break`
+
+Within a `loop`, `break` jumps to the statement immediately following the loop.
+
+Within a `match`, `break` jumps to the statement immediately following the match.
+
+At the top-level, `break` **signals the end of the script data**. (This is primarily for matching buggy scripts in the original game; it disables the default behaviour of implicitly appending `return; break` to the script. You probably want to use `return` if writing new scripts.)
+
+### `return`
+
+Stops script execution and returns control to any parent scripts `await`ing this one.
+
+### `goto` and labels
+
+```c
+foo:
+    goto foo
+```
+
+If you create a label with a number as its name (e.g. `0:`), it will be allocated that label index rather than using the next available label index.
+
+### `sleep`
+
+`sleep` is a blocking statement that pauses your script for a given amount of time.
+
+```c
+// Wait for 10 frames before continuing
+sleep 10
+```
+
+```c
+// Wait for 2 seconds continuing
+sleep 2 secs
+```
+
+## Variables
+
+You can use [the `SI` macros](https://github.com/ethteck/papermario/blob/abbeb58dd221d2849360fa138de24fd395d2a926/include/si.h#L102-L111) to use and mutate specific variables.
+
+You can use the `auto` statement to declare a variable and have it be allocated an `SI_VAR(_)` index automatically. This following two scripts are equivalent:
+
+```c
+auto i
+i = 10
+```
+
+```c
+SI_VAR(0) = 10
+```
+
+You can also assign at the same place as the declaration (`auto i = 10`) or declare multiple variables on the same line (`auto i, j`).
+
+Variables can be mutated using the following statements:
+
+* `_ = _` (set)
+* `_ += _` (increment)
+* `_ -= _` (decrement)
+* `_ *= _` (multiply)
+* `_ /= _` (divide)
+* `_ %= _` (modulo; integers only)
+* `_ &= _` (bitwise AND)
+* `_ |= _` (bitwise OR)
+
+## Expressions
+
+Supported expression formats:
+
+* `360` (integer)
+* `0xDEADBEEF` (hex integer)
+* `"hello"` (C string)
+* `0.5` (float)
+
+You cannot use complex expressions involving variables or function calls. However, for constant (compile-time) expressions, you can use `_ = ((1 + 2 * 50))` which will be evaluated as C code.
+
+## Functions
+
+You can call a script API function with standard function-calling syntax:
+
+```c
+auto x, y, z
+
+GetPlayerPos(x, y, z)
+
+y += 10
+
+SetPlayerPos(x, y, z)
+```
+
+Some script API functions are 'blocking.' This means that they do not immediately return control to your script. A script containing no blocking statements will execute fully in a single frame (this is why infinite loops that lack a blocking statement will freeze the game).
+
+## Controlling other scripts
+
+### `spawn` and `await`
+
+You can run another script with `spawn` or `await`. The latter will block until the new script returns.
+
+```c
+Script spawn_example = SCRIPT({
+    spawn child_script
+    // control reaches here immediately
+});
+
+Script await_example = SCRIPT({
+    await child_script
+    // control reaches here 21 frames later (there is 1 frame of latency unless priority control is used)
+});
+
+Script child_script = SCRIPT({
+    sleep 20
+});
+```
+
+The local variables of the calling script are copied to spawned/awaited scripts. When `await` finishes, variables from it copied back. This allows you to pass parameter variables to scripts, or have scripts return values to their caller. An example of this is `enter_walk`:
+
+```c
+#include "common.h"
+#include "script_api/map.h"
+
+Script main = SCRIPT({
+    SI_VAR(0) = callback
+    spawn enter_walk
+})
+
+Script callback = SCRIPT({
+    // Executed after the player has entered the map
+})
+```
+
+### `spawn` and `parallel` blocks
+
+You can also perform lightweight threading with a `spawn` block. In the following example, both `very_long_script` and `other_very_long_script` will be executed at the same time.
+
+```c
+spawn {
+    await very_long_script
+}
+
+await other_very_long_script
+```
+
+The `parallel` block is similar but will be killed when the parent script returns. For example:
+
+```c
+parallel {
+    sleep 10 secs
+    SetPlayerPos(0, -1000, 0) // This will never execute
+}
+
+sleep 5 secs
+return
+```
+
+### `kill`, `suspend`, and `resume`
+
+When using `spawn` with another script, you can access its script instance ID. This allows you to control the other script whilst it runs.
+
+```c
+auto other_id = spawn other_script
+
+sleep 10
+
+kill other_id
+```
+
+`suspend` and `resume` pause and resume the script instance. `kill` forces the script instance to terminate.
+
+### `group`
+
+Some scripts spawned by the engine begin in a specific group. A script can change its group with the `group` statement:
+
+```c
+group 0x2B
+```
+
+Groups of scripts can be controlled together:
+
+```c
+group 0x2B
+kill group 0x2B
+
+// The script will be killed before control reaches here
+```
+
+You can also use `kill others _`, `suspend others _`, and `resume others _` to control scripts in a specific group _excluding this one_.
+
+## `bind`
+
+`bind` allows you to tell the engine to spawn a script when a trigger is activated.
+
+```c
+bind collider_10_interacted_with to TriggerFlag_WALL_INTERACT 10
+```
+
+`bind` will only spawn the script if it doesn't already exist. For example, if the script `collider_10_interacted_with` ended with an infinite sleeping loop (and thus never returned) like `loop { sleep 1 }`, it would not be spawned again if the player interacted with collider ID 10 again.
+
+Bound scripts can use the `unbind` statement to revoke the binding they were spawned with.
+
+## Implementation details
+
+Script compilation is performed by [compile_dsl_macros.py](../blob/master/tools/compile_dsl_macros.py) between `cpp` and `cc1`. For speed, ccp output is only piped through this script iff `grep` sees the substring "`SCRIPT(`" in the source C file.
+
+Tooling and editors should be passed `-DSCRIPT(...)={}` to avoid them attempting to parse/lint the DSL syntax as a C struct literal.
