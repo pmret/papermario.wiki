@@ -224,7 +224,7 @@ You cannot use complex expressions involving variables or function calls. Howeve
 You can call a script API function with standard function-calling syntax:
 
 ```c
-auto x, y, z
+int x; int y; int z
 
 GetPlayerPos(x, y, z)
 
@@ -302,10 +302,10 @@ return
 When using `spawn` with another script, you can access its script instance ID. This allows you to control the other script whilst it runs.
 
 ```c
-auto other_id = spawn other_script
+int other_id
 
+other_id = spawn other_script
 sleep 10
-
 kill other_id
 ```
 
