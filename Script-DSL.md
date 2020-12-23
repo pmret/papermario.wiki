@@ -128,14 +128,16 @@ loop 4 {
     // This will run 4 times
 }
 
-auto i = 5
+int i
+i = 5
 loop i {
     // This will run 5 times, decrementing i each time
 }
 // i is no longer 5
 
 // You can also create conditional (do..while) loops
-auto j = 0
+int j
+j = 0
 loop {
     j += 1
 } until i == 10
@@ -182,18 +184,16 @@ sleep 2 secs
 
 You can use [the `SI` macros](https://github.com/ethteck/papermario/blob/abbeb58dd221d2849360fa138de24fd395d2a926/include/si.h#L102-L111) to use and mutate specific variables.
 
-You can use the `auto` statement to declare a variable and have it be allocated an `SI_VAR(_)` index automatically. This following two scripts are equivalent:
+You can use the `int` statement to declare a variable and have it be allocated an `SI_VAR(_)` index automatically. This following two scripts are equivalent:
 
 ```c
-auto i
+int i
 i = 10
 ```
 
 ```c
 SI_VAR(0) = 10
 ```
-
-You can also assign at the same place as the declaration (`auto i = 10`) or declare multiple variables on the same line (`auto i, j`).
 
 Variables can be mutated using the following statements:
 
