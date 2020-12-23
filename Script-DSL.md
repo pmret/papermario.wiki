@@ -36,12 +36,6 @@ Script c = SCRIPT({
 })
 ```
 
-Because a single expression on its own is a valid block, you can do the following:
-
-```c
-if 0 == 1 Print("oh no!") else Print("the world is sane")
-```
-
 ## Control flow
 
 ### `if` and `else`
