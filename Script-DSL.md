@@ -93,7 +93,7 @@ The following `match` conditions can be used:
 * `? _` (is flag set)
 * `else` (catch-all/default; always executes)
 
-A switch can be broken out of with `break`.
+A `match` can be broken out of with `break`.
 
 ### `loop`
 
