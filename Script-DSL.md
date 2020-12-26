@@ -15,35 +15,16 @@ Script my_script = SCRIPT({
 
 ## Blocks
 
-A block is a single statement or a series of statements wrapped in curly brackets (`{ ... }`) separated by newlines. You can use a semicolon to put multiple statements on the same line, but you cannot end a line with a semicolon (unlike C).
-
-```c
-// The following scripts are equivalent
-
-Script a = SCRIPT({
-    Foo()
-    Bar()
-});
-
-Script b = SCRIPT({
-    Foo(); Bar()
-});
-
-// But this is not valid
-Script c = SCRIPT({
-    Foo(); // error: semicolon not allowed at end of line
-    Bar();
-})
-```
+A block is a single statement or a series of statements wrapped in curly brackets separated by semicolons.
 
 ## Control flow
 
 ### `if` and `else`
 
-`if` statements are similar to C other than not requiring parentheses around the expression.
+`if` statements are similar to C.
 
 ```c
-if SI_VAR(0) == 0 {
+if (SI_VAR(0) == 0) {
     // ...
 }
 ```
@@ -51,19 +32,19 @@ if SI_VAR(0) == 0 {
 You can also use `else`.
 
 ```c
-if SI_VAR(0) > 30 {
+if (SI_VAR(0) > 30) {
     // ...
 } else {
     // ...
 }
 ```
 
-`else if` can be used as a natural consequence of `if { ... }` being a valid block.
+`else if` can be used as a natural consequence of `if (cond) { ... }` being a valid block.
 
 ```c
-if SI_VAR(0) > 30 {
+if (SI_VAR(0) > 30) {
    // ...
-} else if SI_VAR(0) > 20 {
+} else if (SI_VAR(0) > 20) {
    // ...
 } else {
    // ...
@@ -128,17 +109,17 @@ loop 4 {
     // This will run 4 times
 }
 
-$i = 5
+$i = 5;
 loop $i {
     // This will run 5 times, decrementing $i each time
 }
 // $i is no longer 5
 
-// You can also create conditional (do..while) loops
-$j = 0
+// You can also create conditional loops
+$j = 0;
 loop {
-    $j += 1
-} until $j == 10
+    $j += 1;
+} until ($j == 10)
 ```
 
 Loops can be broken out of with `break`.
@@ -185,11 +166,13 @@ You can use [the `SI` macros](https://github.com/ethteck/papermario/blob/abbeb58
 Named variables begin with `$` and are allocated to `SI_VAR` indexes automatically.
 
 ```c
-$i = 10
+$i = 10;
 ```
 
+Is equivalent to
+
 ```c
-SI_VAR(0) = 10
+SI_VAR(0) = 10;
 ```
 
 Scripts should avoid combining use of `SI_VAR(_)` and `$`-variables.
@@ -223,9 +206,9 @@ You cannot use complex expressions involving variables or function calls. Howeve
 You can call a script API function with standard function-calling syntax:
 
 ```c
-GetPlayerPos($x, $y, $z)
-$y += 10
-SetPlayerPos($x, $y, $z)
+GetPlayerPos($x, $y, $z);
+$y += 10;
+SetPlayerPos($x, $y, $z);
 ```
 
 Some script API functions are 'blocking.' This means that they do not immediately return control to your script. A script containing no blocking statements will execute fully in a single frame (this is why infinite loops that lack a blocking statement will freeze the game).
@@ -238,17 +221,17 @@ You can run another script with `spawn` or `await`. The latter will block until 
 
 ```c
 Script spawn_example = SCRIPT({
-    spawn child_script
+    spawn child_script;
     // control reaches here immediately
 });
 
 Script await_example = SCRIPT({
-    await child_script
+    await child_script;
     // control reaches here 21 frames later (there is 1 frame of latency unless priority control is used)
 });
 
 Script child_script = SCRIPT({
-    sleep 20
+    sleep 20;
 });
 ```
 
@@ -259,8 +242,8 @@ The local variables of the calling script are copied to spawned/awaited scripts.
 #include "script_api/map.h"
 
 Script main = SCRIPT({
-    SI_VAR(0) = callback
-    spawn enter_walk
+    SI_VAR(0) = callback;
+    spawn enter_walk;
 })
 
 Script callback = SCRIPT({
@@ -274,22 +257,22 @@ You can also perform lightweight threading with a `spawn` block. In the followin
 
 ```c
 spawn {
-    await very_long_script
+    await very_long_script;
 }
 
-await other_very_long_script
+await other_very_long_script;
 ```
 
 The `parallel` block is similar but will be killed when the parent script returns. For example:
 
 ```c
 parallel {
-    sleep 10 secs
-    SetPlayerPos(0, -1000, 0) // This will never execute
+    sleep 10 secs;
+    SetPlayerPos(0, -1000, 0); // This will never execute
 }
 
-sleep 5 secs
-return
+sleep 5 secs;
+return;
 ```
 
 ### `kill`, `suspend`, and `resume`
@@ -297,9 +280,9 @@ return
 When using `spawn` with another script, you can access its script instance ID. This allows you to control the other script whilst it runs.
 
 ```c
-$other_id = spawn other_script
-sleep 10
-kill $other_id
+$other_id = spawn other_script;
+sleep 10;
+kill $other_id;
 ```
 
 `suspend` and `resume` pause and resume the script instance. `kill` forces the script instance to terminate.
@@ -309,14 +292,14 @@ kill $other_id
 Some scripts spawned by the engine begin in a specific group. A script can change its group with the `group` statement:
 
 ```c
-group 0x2B
+group 0x2B;
 ```
 
 Groups of scripts can be controlled together:
 
 ```c
-group 0x2B
-kill group 0x2B
+group 0x2B;
+kill group 0x2B;
 
 // The script will be killed before control reaches here
 ```
@@ -328,7 +311,7 @@ You can also use `kill others _`, `suspend others _`, and `resume others _` to c
 `bind` allows you to tell the engine to spawn a script when a trigger is activated.
 
 ```c
-bind collider_10_interacted_with to TriggerFlag_WALL_INTERACT 10
+bind collider_10_interacted_with to TriggerFlag_WALL_INTERACT 10;
 ```
 
 `bind` will only spawn the script if it doesn't already exist. For example, if the script `collider_10_interacted_with` ended with an infinite sleeping loop (and thus never returned) like `loop { sleep 1 }`, it would not be spawned again if the player interacted with collider ID 10 again.
