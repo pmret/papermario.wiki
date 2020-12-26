@@ -15,13 +15,11 @@ Script my_script = SCRIPT({
 
 ## Blocks
 
-A block is a single statement or a series of statements wrapped in curly brackets separated by semicolons.
+A block is a single statement or a series of statements wrapped in curly brackets separated by semicolons. It is also valid to have a semicolon after, for example, an `if (cond) { ... }` block, but it is optional.
 
 ## Control flow
 
 ### `if` and `else`
-
-`if` statements are similar to C.
 
 ```c
 if (SI_VAR(0) == 0) {
@@ -140,7 +138,7 @@ Stops script execution and returns control to any parent scripts `await`ing this
 
 ```c
 foo:
-    goto foo
+    goto foo;
 ```
 
 If you create a label with a number as its name (e.g. `0:`), it will be allocated that label index rather than using the next available label index.
@@ -151,12 +149,12 @@ If you create a label with a number as its name (e.g. `0:`), it will be allocate
 
 ```c
 // Wait for 10 frames before continuing
-sleep 10
+sleep 10;
 ```
 
 ```c
 // Wait for 2 seconds before continuing
-sleep 2 secs
+sleep 2 secs;
 ```
 
 ## Variables
