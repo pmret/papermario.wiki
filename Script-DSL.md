@@ -58,6 +58,7 @@ The `if` condition must be in one of the following forms:
 * `_ >= _` (greater than or equal to)
 * `_ <= _` (less than or equal to)
 * `_ ? _` (is flag set)
+* `_ !? _` (is flag unset)
 
 You cannot put complex expressions (such as those involving boolean `and`) in an `if` condition.
 
