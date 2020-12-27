@@ -57,8 +57,8 @@ The `if` condition must be in one of the following forms:
 * `_ < _` (less than)
 * `_ >= _` (greater than or equal to)
 * `_ <= _` (less than or equal to)
-* `_ ? _` (is flag set)
-* `_ !? _` (is flag unset)
+* `_ & _` (is flag set)
+* `_ !& _` (is flag unset)
 
 You cannot put complex expressions (such as those involving boolean `and`) in an `if` condition.
 
@@ -91,7 +91,7 @@ The following `match` conditions can be used:
 * `< _` (less than)
 * `>= _` (greater than or equal to)
 * `<= _` (less than or equal to)
-* `? _` (is flag set)
+* `& _` (is flag set)
 * `else` (catch-all/default; always executes)
 
 A `match` can be broken out of with `break`.
