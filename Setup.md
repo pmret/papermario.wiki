@@ -12,7 +12,7 @@ If you have Visual Studio Code, you can type `code .` to open the repo. `Ctrl + 
 
 #### Clone the repository
 ```sh
-$ git clone https://github.com/ethteck/papermario.git
+$ git clone https://github.com/pmret/papermario.git
 $ cd papermario
 ```
 
