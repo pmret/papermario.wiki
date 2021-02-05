@@ -319,6 +319,6 @@ Bound scripts can use the `unbind` statement to revoke the binding they were spa
 
 ## Implementation details
 
-Script compilation is performed by [compile_dsl_macros.py](../blob/master/tools/compile_dsl_macros.py) between `cpp` and `cc1`. For speed, ccp output is only piped through this script iff `grep` sees the substring "`SCRIPT(`" in the source C file.
+Script compilation is performed by [compile_dsl_macros.py](../blob/master/tools/compile_dsl_macros.py) between `cpp` and `cc1`. In the interests of performance, this is only done for files that actually contain scripts.
 
 Tooling and editors should be passed `-DSCRIPT(...)={}` to avoid them attempting to parse/lint the DSL syntax as a C struct literal.
