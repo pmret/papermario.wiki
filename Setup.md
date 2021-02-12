@@ -31,13 +31,13 @@ You'll need a Paper Mario (USA) ROM to work on this project. Copy it into the ro
 #### Install tools and extract ROM
 
 ```sh
-$ make setup
+$ ./configure.py
 ```
 
 ### Compile the game
 
 ```sh
-$ make -j
+$ ninja
 ```
 
 (Press `Ctrl + C` to cancel.)
