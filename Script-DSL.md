@@ -26,7 +26,7 @@ You cannot use complex expressions involving variables or function calls.
 
 For constant (compile-time) expressions, anything enclosed in double-parentheses will be considered a single token by the parser and be evaluated as arbitrary C rather than script code. For example:
 
-```
+```c
 // This is a syntax error (at the moment):
 SetPlayerPos(0, 100 * 2, 0);
 
@@ -34,7 +34,7 @@ SetPlayerPos(0, 100 * 2, 0);
 SetPlayerPos(0, ((100 * 2)), 0);
 ```
 
-```
+```c
 // Never do this, it will be evaluated at compile-time and not do what you want!
 SetPlayerPos(0, ((SI_VAR(0) * 2)), 0);
 
