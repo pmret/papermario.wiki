@@ -131,6 +131,8 @@ Within a `match`, `break` jumps to the statement immediately following the match
 
 At the top-level, `break` **signals the end of the script data**. (This is primarily for matching buggy scripts in the original game; it disables the default behaviour of implicitly appending `return; break` to the script. You probably want to use `return` if writing new scripts.)
 
+If you're inside, for example, a `loop` inside a `match`, but want to break out of the `match`, you can use `break match`. `break loop` is also supported.
+
 ### `return`
 
 Stops script execution and returns control to any parent scripts `await`ing this one.
