@@ -67,7 +67,7 @@ You cannot put complex expressions (such as those involving boolean `and`) in an
 A `match` can be considered a cousin of C's `switch`. It allows you to perform a bunch of checks on a value and execute the first block which has a true condition.
 
 ```c
-match SI_VAR(0) {
+match (SI_VAR(0)) {
     == 0 {
         // Executed if SI_VAR(0) == 0
     }
@@ -95,6 +95,8 @@ The following `match` conditions can be used:
 * `else` (catch-all/default; always executes)
 
 A `match` can be broken out of with `break`.
+
+`matchc` can also be used to compare the given expression without dereferencing variables. This is usually never needed.
 
 ### `loop`
 
@@ -189,7 +191,7 @@ Variables can be mutated using the following statements:
 * `_ &= _` (bitwise AND)
 * `_ |= _` (bitwise OR)
 
-Any of the above operators can be suffixed with `f` or `c` for explicit floating-point or constant (non-variable-using) operation. `f` is implied where the right-hand-side is a float.
+Any of the above operators can be suffixed with `f` or `c` for explicit floating-point or constant (non-variable-using) operation. `f` is implied where the right-hand-side is a float literal.
 
 ## Expressions
 
@@ -198,9 +200,28 @@ Supported expression formats:
 * `360` (integer)
 * `0xDEADBEEF` (hex integer)
 * `"hello"` (C string)
-* `0.5` (float)
+* `0.5` (float - note lack of `f` suffix unlike C)
 
-You cannot use complex expressions involving variables or function calls. However, for constant (compile-time) expressions, you can use `_ = ((1 + 2 * 50))` which will be evaluated as C code.
+You cannot use complex expressions involving variables or function calls.
+
+For constant (compile-time) expressions, anything enclosed in double-parentheses will be considered a single token by the parser and be evaluated as arbitrary C rather than script code. For example:
+
+```
+// This is a syntax error (at the moment):
+SetPlayerPos(0, 100 * 2, 0);
+
+// This is valid, because ((100 * 2)) is computed as 200 at compile-time:
+SetPlayerPos(0, ((100 * 2)), 0);
+```
+
+```
+// Never do this, it will be evaluated at compile-time and not do what you want!
+SetPlayerPos(0, ((SI_VAR(0) * 2)), 0);
+
+// Instead, you can do:
+SI_VAR(0) *= 2;
+SetPlayerPos(0, SI_VAR(0), 0);
+```
 
 ## Functions
 
@@ -306,6 +327,8 @@ kill group 0x2B;
 ```
 
 You can also use `kill others _`, `suspend others _`, and `resume others _` to control scripts in a specific group _excluding this one_.
+
+**Groups have specific, yet-unknown meanings to the game engine, so it is generally recommended you avoid them when modding.**
 
 ## `bind`
 
