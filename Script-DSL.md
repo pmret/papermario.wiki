@@ -13,6 +13,49 @@ Script my_script = SCRIPT({
 });
 ```
 
+## Expressions
+
+Supported expression formats:
+
+* `360` (integer)
+* `0xDEADBEEF` (hex integer)
+* `"hello"` (C string)
+* `0.5` (float - note lack of `f` suffix unlike C)
+
+You cannot use complex expressions involving variables or function calls.
+
+For constant (compile-time) expressions, anything enclosed in double-parentheses will be considered a single token by the parser and be evaluated as arbitrary C rather than script code. For example:
+
+```
+// This is a syntax error (at the moment):
+SetPlayerPos(0, 100 * 2, 0);
+
+// This is valid, because ((100 * 2)) is computed as 200 at compile-time:
+SetPlayerPos(0, ((100 * 2)), 0);
+```
+
+```
+// Never do this, it will be evaluated at compile-time and not do what you want!
+SetPlayerPos(0, ((SI_VAR(0) * 2)), 0);
+
+// Instead, you can do:
+SI_VAR(0) *= 2;
+SetPlayerPos(0, SI_VAR(0), 0);
+```
+
+## Functions
+
+You can call a script API function with standard function-calling syntax:
+
+```c
+GetPlayerPos($x, $y, $z);
+$y += 10;
+SetPlayerPos($x, $y, $z);
+```
+
+Some script API functions are 'blocking.' This means that they do not immediately return control to your script. A script containing no blocking statements will execute fully in a single frame (this is why infinite loops that lack a blocking statement will freeze the game).
+
+
 ## Blocks
 
 A block is a single statement or a series of statements wrapped in curly brackets separated by semicolons. It is also valid to have a semicolon after, for example, an `if (cond) { ... }` block, but it is optional.
@@ -192,48 +235,6 @@ Variables can be mutated using the following statements:
 * `_ |= _` (bitwise OR)
 
 Any of the above operators can be suffixed with `f` or `c` for explicit floating-point or constant (non-variable-using) operation. `f` is implied where the right-hand-side is a float literal.
-
-## Expressions
-
-Supported expression formats:
-
-* `360` (integer)
-* `0xDEADBEEF` (hex integer)
-* `"hello"` (C string)
-* `0.5` (float - note lack of `f` suffix unlike C)
-
-You cannot use complex expressions involving variables or function calls.
-
-For constant (compile-time) expressions, anything enclosed in double-parentheses will be considered a single token by the parser and be evaluated as arbitrary C rather than script code. For example:
-
-```
-// This is a syntax error (at the moment):
-SetPlayerPos(0, 100 * 2, 0);
-
-// This is valid, because ((100 * 2)) is computed as 200 at compile-time:
-SetPlayerPos(0, ((100 * 2)), 0);
-```
-
-```
-// Never do this, it will be evaluated at compile-time and not do what you want!
-SetPlayerPos(0, ((SI_VAR(0) * 2)), 0);
-
-// Instead, you can do:
-SI_VAR(0) *= 2;
-SetPlayerPos(0, SI_VAR(0), 0);
-```
-
-## Functions
-
-You can call a script API function with standard function-calling syntax:
-
-```c
-GetPlayerPos($x, $y, $z);
-$y += 10;
-SetPlayerPos($x, $y, $z);
-```
-
-Some script API functions are 'blocking.' This means that they do not immediately return control to your script. A script containing no blocking statements will execute fully in a single frame (this is why infinite loops that lack a blocking statement will freeze the game).
 
 ## Controlling other scripts
 
