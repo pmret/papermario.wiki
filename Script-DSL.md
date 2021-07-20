@@ -158,12 +158,6 @@ loop $i {
     // This will run 5 times, decrementing $i each time
 }
 // $i is no longer 5
-
-// You can also create conditional loops
-$j = 0;
-loop {
-    $j += 1;
-} until ($j == 10)
 ```
 
 Loops can be broken out of with `break`.
