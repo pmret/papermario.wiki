@@ -10,7 +10,18 @@ nop                          addiu  a0, %lo(foo)
 
 This usually means `foo` is a `.data` or `.rodata` symbol of this file, rather than `extern`ed elsewhere. (TODO: could it be the other way around? alex has forgotten)
 
-## mips_to_c outputs MULT_HI()
+## MULT_HI
 
-This issue lists the constants and the division they actually are:
+This
+```c
+f32 x;
+MULT_HI(x, constant) >> shift
+```
+should be rewritten as
+```c
+f32 x;
+x / y
+```
+
+This issue lists the constants/shifts:
 https://github.com/NationalSecurityAgency/ghidra/issues/668
