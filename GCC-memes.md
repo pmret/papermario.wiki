@@ -1,3 +1,5 @@
+This page lists patterns and problems that frequently show up when decomping, and how to go about matching them.
+
 ## Target puts `nop` in delay slot instead of using it
 
 ```mips
