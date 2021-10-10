@@ -27,3 +27,6 @@ x / y
 
 This issue lists the constants/shifts:
 https://github.com/NationalSecurityAgency/ghidra/issues/668
+
+e.g.
+`MULT_HI(x, 0x51EB851F)` >> 5 is `x / 10`
