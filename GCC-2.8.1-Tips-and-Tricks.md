@@ -60,3 +60,8 @@ Note the negative offsets (unk-1C, for example) and how phi_v1 is 0x20 bytes int
 
 ## likely instructions (beql, bnel, etc)
 If you encounter likely instructions, these mean that the delay slot instruction is only executed if the branch is taken. Sometimes your code is equalvent but you still get these instructions (or don't get them when you want them). Try inverting the condition, as this sometimes coerces the compiler into using a likely instruction
+
+
+loops going down instead of up
+
+division only generates break if you divide by a variable rather than a constant
