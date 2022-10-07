@@ -56,7 +56,7 @@ void fx_73_update(EffectInstance* arg0) {
 }
 ```
 
-Note the negative offsets (unk-1C, for example) and how phi_v1 is 0x20 bytes into the struct. You can calculate the correct offsets by taking the 0x20 and subtracting 0x1C to get unk_04. However, to get the code to actually generate these negative offsets, you need to increment the struct temp pointer as well as the normal loop iterator: `for (i = 1; i < numParts; i++, part++) {`
+Note the negative offsets (unk-1C, for example) and how structPlus20 is 0x20 bytes into the struct. You can calculate the correct offsets by taking the 0x20 and subtracting 0x1C to get `structTemp->unk_04`. However, to get the code to actually generate these negative offsets, you need to increment the struct temp pointer as well as the normal loop iterator: `for (i = 1; i < numParts; i++, structTemp++) {`
 
 ## likely instructions (beql, bnel, etc)
 If you encounter likely instructions, these mean that the delay slot instruction is only executed if the branch is taken. Sometimes your code is equalvent but you still get these instructions (or don't get them when you want them). Try inverting the condition, as this sometimes coerces the compiler into using a likely instruction
