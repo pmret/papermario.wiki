@@ -44,7 +44,7 @@ e.g. `MULT_HI(x, 0x51EB851F) >> 5` is `x / 10`
 ## Negative struct offsets in loops
 
 You may see the asm do this:
-```
+```C
 void fx_73_update(EffectInstance* arg0) {
     SomeStruct* structTemp;
     s32 i;
@@ -73,13 +73,49 @@ Note the negative offsets (unk-1C, for example) and how structPlus20 is 0x20 byt
 todo expand
 
 # Switches
+
+## Irregular switches
+"Irregular" switches (as deemed by m2c) are switches that are small enough that they do not need a jumptable, and may appear as an if/else chain in m2c's output.
+
+The following is an example of what you might see from m2c for an irregular switch:
+```C
+if(var != 1) {
+  if(var < 4) {
+    // case 0, 2, 3
+    temp = 2;
+  } else {
+    // default case
+    temp = 5;
+  }
+} else {
+  // case 1
+  temp = 10;
+}
+```
+
+which can be matched with the following switch statement:
+```C
+switch(var) {
+  case 1:
+    temp = 10;
+    break;
+  case 0:
+  case 2:
+  case 3:
+    temp = 2;
+    break;
+  default:
+    temp = 5;
+    break;
+```
+
 ## Irregular switch irregularities
 
-"Irregular" switches (as deemed by m2c) may include a seemingly unused register checking for a certain condition; this may imply that the original code contained a case that was identical to the default case but was explicitly provided e.g.
+Irregular switches may include a seemingly unused register checking for a certain condition; this may imply that the original code contained a case that was identical to the default case but was explicitly provided e.g.
 `slti t6, s5, 2`
 
-the t6 (result of the comparison) will never be used in the following switch but will appear in the asm:
-```
+the t6 register (result of the comparison) will never be used in the following switch, but the comparison that sets it will appear in the asm:
+```C
 switch (temp_t5) {
   case 0:
   case 1:
