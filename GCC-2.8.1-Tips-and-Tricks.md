@@ -77,6 +77,7 @@ todo expand
 
 "Irregular" switches (as deemed by m2c) may include a seemingly unused register checking for a certain condition; this may imply that the original code contained a case that was identical to the default case but was explicitly provided e.g.
 `slti t6, s5, 2`
+
 the t6 (result of the comparison) will never be used in the following switch but will appear in the asm:
 ```
 switch (temp_t5) {
