@@ -31,13 +31,13 @@ f32 x;
 x / y
 ```
 
-## break
-division only generates break if you divide by a variable rather than a constant
-
 This issue lists the constants/shifts:
 https://github.com/NationalSecurityAgency/ghidra/issues/668
 
 e.g. `MULT_HI(x, 0x51EB851F) >> 5` is `x / 10`
+
+## break
+division only generates break if you divide by a variable rather than a constant
 
 # Loops
 
