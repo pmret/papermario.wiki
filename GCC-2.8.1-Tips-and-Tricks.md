@@ -79,8 +79,8 @@ todo expand
 
 The following is an example of what you might see from m2c for an irregular switch:
 ```C
-if(var != 1) {
-  if(var < 4) {
+if (var != 1) {
+  if (var < 4) {
     // case 0, 2, 3
     temp = 2;
   } else {
@@ -95,7 +95,7 @@ if(var != 1) {
 
 which can be matched with the following switch statement:
 ```C
-switch(var) {
+switch (var) {
   case 1:
     temp = 10;
     break;
@@ -107,6 +107,7 @@ switch(var) {
   default:
     temp = 5;
     break;
+}
 ```
 
 ## Irregular switch irregularities
