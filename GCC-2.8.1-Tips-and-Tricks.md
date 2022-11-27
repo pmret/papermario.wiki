@@ -65,3 +65,5 @@ If you encounter likely instructions, these mean that the delay slot instruction
 loops going down instead of up
 
 division only generates break if you divide by a variable rather than a constant
+
+weird switch behavior where it stores a slti and doesn't use it - that means it's some explicit switch cases
