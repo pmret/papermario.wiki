@@ -86,14 +86,18 @@ switch (temp_t5) {
     /* matches default case! */
     var1 = 10;
     var2 = 20;
+    break;
   case 8:
     var1 = 15;
     var2 = 40;
+    break;
   case 11:
     var1 = 30;
     var2 = 5;
+    break;
   default:
     var1 = 10;
     var2 = 20;
+    break;
 }
 ```
