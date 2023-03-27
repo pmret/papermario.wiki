@@ -1,4 +1,4 @@
-**You should never commit dumped assets to a git repository. This will get you in severe legal trouble!**
+## ⚠️ **You should never commit dumped assets to a git repository. This will get you in severe legal trouble!** ⚠️
 
 If you tried to commit an asset and were sent to this page, please read it carefully.
 
