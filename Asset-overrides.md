@@ -15,6 +15,7 @@ We can do this by:
    - us
 ```
 2. Placing our replacement asset for the Angry Bowser song at `assets/override/bgm/Angry_Bowser_67.bin`.
+3. Running `./configure` again, because we added new files
 
 The `assets/override/` directory won't be gitignored, so you can commit it as normal.
 This enables you to modify assets without committing any dumped assets.
